@@ -1,4 +1,4 @@
-### Pre-installation steps :
+# Pre-installation steps :
 
 Before starting the installation, add the eslint configuration to your pterodactyl
 
@@ -10,7 +10,7 @@ wget https://raw.githubusercontent.com/pterodactyl/panel/develop/.eslintrc.yml
 
 Once you have done this, you need to upload the contents of the **panelfolder** folder to your **pterodactyl** folder (_depending on how you have named it_)
 
-### Installation of the code :
+# Installation of the code :
 
 1. In `/app/Transformers/Api/Client/ServerTransformer.php` bellow `'node' => $server->node->name,` add :
 ```php
