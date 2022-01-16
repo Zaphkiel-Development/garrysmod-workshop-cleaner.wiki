@@ -24,3 +24,35 @@ nestId: number;
 ```js
 nestId: data.nest_id,
 ```
+
+
+
+
+# Post-installation steps
+## Install Dependencies
+The following commands will install the necessary dependencies for building the Panel assets.
+
+1. NodeJS 14 is required before installing package manager
+```bash
+# Ubuntu/Debian
+curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
+apt install -y nodejs
+
+# CentOS
+curl -sL https://rpm.nodesource.com/setup_14.x | sudo -E bash -
+sudo yum install -y nodejs yarn # CentOS 7
+sudo dnf install -y nodejs yarn # CentOS 8
+```
+2. Install the package manager and its packages.
+```bash
+cd /var/www/pterodactyl
+npm i -g yarn
+yarn install
+```
+
+## Building for Production
+The following command will rebuild the Panel with your changes.
+```bash
+yarn build:production
+chown -R www-data:www-data *
+```
