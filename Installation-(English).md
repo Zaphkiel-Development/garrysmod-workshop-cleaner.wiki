@@ -1,6 +1,6 @@
 Lorem ipsum
 
-`
+```js
 import EasyPeasy, { Actions, State } from 'easy-peasy';
 import { ApplicationStore } from '@/state';
 
@@ -13,4 +13,4 @@ declare module 'easy-peasy' {
         mapActions: (actions: Actions<ApplicationStore>) => Result,
     ): Result;
 }
-`
+```
