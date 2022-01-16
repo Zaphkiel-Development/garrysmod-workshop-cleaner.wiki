@@ -24,10 +24,39 @@ eggId: number;
 ```js
 eggId: data.egg_id,
 ```
-
-
-
-
+4. Now, in `resources/scripts/components/server/settings/SettingsContainer.tsx` under `import CopyOnClick from '@/components/elements/CopyOnClick';
+` add :
+```js
+import WorkshopCleanerBox from '@/components/server/settings/WorkshopCleanerBox';
+```
+5. In the same file under `const sftp = ServerContext.useStoreState(state => state.server.data!.sftpDetails, isEqual);` add :
+```js
+const eggId = ServerContext.useStoreState((state) => state.server.data?.eggId)
+```
+6. And under :
+```js
+<Can action={'settings.reinstall'}>
+    <div css={tw`mb-6 md:mb-10`}>
+        <ReinstallServerBox />
+    </div>
+</Can>
+```
+add :
+```js
+{eggId === 9 && ( // Replace the 9 with the ID of your Garry's Mod egg 
+    <Can action={'file.delete'}>
+        <WorkshopCleanerBox />
+    </Can>
+)}
+```
+7. **(Optional)** If you have more than one Garry's Mod Eggs, use this code instead of the one above:
+```js
+{eggId && [9, 10, 11].includes(eggId) && ( // Replace the 9, 10, 11 with the ID of your Garry's Mod egg 
+    <Can action={'file.delete'}>
+        <WorkshopCleanerBox />
+    </Can>
+)}
+```
 # Post-installation steps
 ## Install Dependencies
 The following commands will install the necessary dependencies for building the Panel assets.
