@@ -14,15 +14,15 @@ Once you have done this, you need to upload the contents of the **panelfolder** 
 
 1. In `/app/Transformers/Api/Client/ServerTransformer.php` bellow `'node' => $server->node->name,` add :
 ```php
-'nest_id' => $server->nest_id, 
+'egg_id' => $server->egg_id, 
 ```
 2. In `resources/scripts/api/server/getServer.ts` under `node: string;` add : 
 ```js
-nestId: number;
+eggId: number;
 ```
 3. In the same file under `node: data.node,` add :
 ```js
-nestId: data.nest_id,
+eggId: data.egg_id,
 ```
 
 
