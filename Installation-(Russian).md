@@ -43,7 +43,7 @@ const eggId = ServerContext.useStoreState((state) => state.server.data?.eggId)
 ```
 добавить :
 ```js
-{eggId === 9 && ( // Replace the 9 with the ID of your Garry's Mod egg 
+{eggId === 9 && ( // Замените 9, 10, 11 на ID вашего яйца Garry's Mod. 
     <Can action={'file.delete'}>
         <WorkshopCleanerBox />
     </Can>
@@ -51,7 +51,7 @@ const eggId = ServerContext.useStoreState((state) => state.server.data?.eggId)
 ```
 7. **(Необязательно)** Если у вас есть более одного egg Garry's Mod, используйте этот код вместо приведенного выше:
 ```js
-{eggId && [9, 10, 11].includes(eggId) && ( // Replace the 9, 10, 11 with the ID of your Garry's Mod egg 
+{eggId && [9, 10, 11].includes(eggId) && ( // Замените 9, 10, 11 на ID вашего яйца Garry's Mod. 
     <Can action={'file.delete'}>
         <WorkshopCleanerBox />
     </Can>
